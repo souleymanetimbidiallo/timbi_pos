@@ -21,7 +21,7 @@ class AppDatabase {
 
     return openDatabase(
       path,
-      version: 2,
+      version: 3,
       onCreate: _onCreate,
       onUpgrade: _onUpgrade,
     );
@@ -34,7 +34,8 @@ class AppDatabase {
         name TEXT NOT NULL,
         price INTEGER NOT NULL,
         category TEXT NOT NULL,
-        is_active INTEGER NOT NULL
+        is_active INTEGER NOT NULL,
+        image_path TEXT
       )
     ''');
 
@@ -61,16 +62,8 @@ class AppDatabase {
   }
 
   Future<void> _onUpgrade(Database db, int oldVersion, int newVersion) async {
-    if (oldVersion < 2) {
-      await db.execute('''
-      CREATE TABLE IF NOT EXISTS products (
-        id TEXT PRIMARY KEY,
-        name TEXT NOT NULL,
-        price INTEGER NOT NULL,
-        category TEXT NOT NULL,
-        is_active INTEGER NOT NULL
-      )
-    ''');
+    if (oldVersion < 3) {
+      await db.execute('ALTER TABLE products ADD COLUMN image_path TEXT');
     }
   }
 }

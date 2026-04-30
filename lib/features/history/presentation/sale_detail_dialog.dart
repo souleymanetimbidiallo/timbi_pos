@@ -19,7 +19,7 @@ class SaleDetailDialog extends StatelessWidget {
 
     final paymentLabel = sale.paymentMethod == SalePaymentMethod.cash
         ? 'Espèces'
-        : 'Mobile Money';
+        : 'Orange Money';
 
     return Dialog(
       shape: RoundedRectangleBorder(

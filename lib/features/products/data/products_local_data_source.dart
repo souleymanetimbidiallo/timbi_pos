@@ -23,6 +23,7 @@ class ProductsLocalDataSource {
         price: row['price'] as int,
         category: _categoryFromString(row['category'] as String),
         isActive: (row['is_active'] as int) == 1,
+        imagePath: row['image_path'] as String?,
       );
     }).toList();
   }
@@ -64,6 +65,7 @@ class ProductsLocalDataSource {
       'price': product.price,
       'category': product.category.name,
       'is_active': product.isActive ? 1 : 0,
+      'image_path': product.imagePath,
     };
   }
 

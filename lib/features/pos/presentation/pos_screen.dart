@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'dart:io';
 
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/money_formatter.dart';
@@ -324,13 +325,21 @@ class _ProductCard extends StatelessWidget {
         child: Column(
           children: [
             Expanded(
-              child: Container(
-                color: const Color(0xFFF3F4F6),
-                child: const Center(
-                  child: Icon(
-                    Icons.fastfood,
-                    size: 56,
-                    color: Color(0xFF9CA3AF),
+              child: SizedBox(
+                width: double.infinity,
+                child: product.imagePath != null
+                    ? Image.file(
+                  File(product.imagePath!),
+                  fit: BoxFit.cover,
+                )
+                    : Container(
+                  color: const Color(0xFFF3F4F6),
+                  child: const Center(
+                    child: Icon(
+                      Icons.fastfood,
+                      size: 56,
+                      color: Color(0xFF9CA3AF),
+                    ),
                   ),
                 ),
               ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'dart:io';
 
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/money_formatter.dart';
@@ -120,6 +121,21 @@ class ProductsScreen extends ConsumerWidget {
                           ),
                         ),
                       ),
+                    ),
+                    OutlinedButton.icon(
+                      onPressed: () async {
+                        await productsController.importDefaultProducts();
+
+                        if (context.mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text('Menu importé dans SQLite'),
+                            ),
+                          );
+                        }
+                      },
+                      icon: const Icon(Icons.download),
+                      label: const Text('Importer menu'),
                     ),
                   ],
                 ),
@@ -334,7 +350,17 @@ class _ProductRow extends StatelessWidget {
                     color: const Color(0xFFF3F4F6),
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: const Icon(
+                  child: product.imagePath != null
+                      ? ClipRRect(
+                    borderRadius: BorderRadius.circular(12),
+                    child: Image.file(
+                      File(product.imagePath!),
+                      width: 64,
+                      height: 48,
+                      fit: BoxFit.cover,
+                    ),
+                  )
+                      : const Icon(
                     Icons.fastfood,
                     color: Color(0xFF9CA3AF),
                   ),

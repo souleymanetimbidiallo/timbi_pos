@@ -84,4 +84,21 @@ class ProductsController extends AsyncNotifier<List<Product>> {
 
     await updateProduct(updatedProduct);
   }
+
+  Future<void> importDefaultProducts() async {
+    final dataSource = ref.read(productsLocalDataSourceProvider);
+
+    final currentProducts = state.value ?? [];
+
+    for (final product in mockProducts) {
+      final alreadyExists = currentProducts.any((p) => p.id == product.id);
+
+      if (!alreadyExists) {
+        await dataSource.insertProduct(product);
+      }
+    }
+
+    final updatedProducts = await dataSource.getProducts();
+    state = AsyncData(updatedProducts);
+  }
 }

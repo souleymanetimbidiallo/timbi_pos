@@ -65,7 +65,7 @@ class SalesLocalDataSource {
           total: saleRow['total'] as int,
           paymentMethod: saleRow['payment_method'] == 'cash'
               ? SalePaymentMethod.cash
-              : SalePaymentMethod.mobileMoney,
+              : SalePaymentMethod.orangeMoney,
           items: items,
         ),
       );

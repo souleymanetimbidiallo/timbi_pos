@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'dart:io';
+import 'package:image_picker/image_picker.dart';
 
 import '../../../core/theme/app_theme.dart';
 import '../domain/product.dart';
@@ -22,6 +24,8 @@ class _ProductFormDialogState extends State<ProductFormDialog> {
   ProductCategory selectedCategory = ProductCategory.plats;
   bool isActive = true;
 
+  File? selectedImage;
+
   bool get isEditMode => widget.product != null;
 
   bool get canSave {
@@ -40,7 +44,12 @@ class _ProductFormDialogState extends State<ProductFormDialog> {
       priceController.text = product.price.toString();
       selectedCategory = product.category;
       isActive = product.isActive;
+
+      if (product?.imagePath != null) {
+        selectedImage = File(product!.imagePath!);
+      }
     }
+
   }
 
   @override
@@ -48,6 +57,21 @@ class _ProductFormDialogState extends State<ProductFormDialog> {
     nameController.dispose();
     priceController.dispose();
     super.dispose();
+  }
+
+  Future<void> pickImage() async {
+    final picker = ImagePicker();
+
+    final file = await picker.pickImage(
+      source: ImageSource.gallery,
+      imageQuality: 75,
+    );
+
+    if (file == null) return;
+
+    setState(() {
+      selectedImage = File(file.path);
+    });
   }
 
   String _categoryLabel(ProductCategory category) {
@@ -93,6 +117,36 @@ class _ProductFormDialogState extends State<ProductFormDialog> {
                   ],
                 ),
                 const SizedBox(height: 24),
+
+                GestureDetector(
+                  onTap: pickImage,
+                  child: Container(
+                    height: 150,
+                    width: double.infinity,
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFF3F4F6),
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(color: const Color(0xFFE5E7EB)),
+                    ),
+                    child: selectedImage != null
+                        ? ClipRRect(
+                      borderRadius: BorderRadius.circular(16),
+                      child: Image.file(
+                        selectedImage!,
+                        fit: BoxFit.cover,
+                      ),
+                    )
+                        : const Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(Icons.add_a_photo, size: 42, color: AppTheme.primary),
+                        SizedBox(height: 8),
+                        Text('Ajouter une image'),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 16),
 
                 TextField(
                   controller: nameController,
@@ -179,7 +233,7 @@ class _ProductFormDialogState extends State<ProductFormDialog> {
                         price: int.parse(priceController.text.trim()),
                         category: selectedCategory,
                         isActive: isActive,
-                        imagePath: widget.product?.imagePath,
+                        imagePath: selectedImage?.path,
                       );
 
                       Navigator.pop(context, product);

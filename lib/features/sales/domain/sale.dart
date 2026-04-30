@@ -2,7 +2,7 @@ import 'sale_item.dart';
 
 enum SalePaymentMethod {
   cash,
-  mobileMoney,
+  orangeMoney,
 }
 
 class Sale {

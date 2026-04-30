@@ -145,8 +145,8 @@ class _SummaryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 120,
-      padding: const EdgeInsets.all(24),
+      height: 130, // aligné avec MetricCard
+      padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: color.withOpacity(0.08),
         borderRadius: BorderRadius.circular(20),
@@ -155,24 +155,33 @@ class _SummaryCard extends StatelessWidget {
       child: Row(
         children: [
           CircleAvatar(
-            radius: 34,
+            radius: 30,
             backgroundColor: color.withOpacity(0.15),
-            child: Icon(icon, color: color, size: 32),
+            child: Icon(icon, color: color, size: 28),
           ),
-          const SizedBox(width: 20),
+          const SizedBox(width: 16),
+
           Expanded(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title),
+                Text(
+                  title,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: Color(0xFF4B5563),
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
                 const SizedBox(height: 6),
                 Text(
                   value,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     color: color,
-                    fontSize: 30,
+                    fontSize: 28,
                     fontWeight: FontWeight.w900,
                   ),
                 ),
@@ -199,7 +208,7 @@ class _SaleRow extends StatelessWidget {
 
     final paymentLabel = sale.paymentMethod == SalePaymentMethod.cash
         ? 'Espèces'
-        : 'Mobile Money';
+        : 'Orange Money';
 
     return InkWell(
       borderRadius: BorderRadius.circular(16),
